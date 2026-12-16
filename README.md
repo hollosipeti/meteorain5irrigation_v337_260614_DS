@@ -54,6 +54,10 @@ A NYÁK nem ehhez a projekthez készült.  A panel egy ESP32 fejlesztőmodult, D
 
 ## Firmware telepítése
 
+Az Arduinoban ezek kellenek:
+
+![default](images/ardu1.png)  ![default](images/ardu2.png)  ![default](images/ardu3.png)
+
 ### Arduino IDE beállítások
 
 | Beállítás | Érték |
