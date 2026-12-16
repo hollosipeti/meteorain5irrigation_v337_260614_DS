@@ -1,0 +1,17 @@
+# Local settings and credentials
+secrets.h
+secrets.json
+.env
+.env.*
+!.env.example
+
+# Local Arduino / PlatformIO build output
+build/
+.pio/
+*.elf
+*.map
+
+# Local editor and OS metadata
+.DS_Store
+.vscode/
+.idea/
