@@ -1,8 +1,8 @@
-# ESPrainmaker MeteoRain 5 – intelligens öntözésvezérlő
+# ESP RainMaker MeteoRain 5 – intelligens öntözésvezérlő
 
 ![Arduino ESP32 core](https://img.shields.io/badge/Arduino_ESP32_core-3.3.7-blue) ![Zónák](https://img.shields.io/badge/Zónák-5-168b74) ![Licenc](https://img.shields.io/badge/Licenc-MIT-green)
 
-**Saját fejlesztésű, ESP32 alapú, ötcsatornás öntözésvezérlő, automatikus időjárásfüggő öntözési idővel, helyi ütemezéssel és ESP RainMaker mobilalkalmazással.**
+**ESP32 alapú, ötcsatornás öntözésvezérlő, automatikus időjárásfüggő öntözési idővel, helyi ütemezéssel és ESP RainMaker mobilalkalmazással.**
 
 A rendszer a napi meteorológiai előrejelzés alapján igazítja az öntözés időtartamát. A beépített DS3231 valós idejű óra és a helyi Főprogram internetkimaradáskor is lehetővé teszi az automatikus öntözést, amennyiben a készülék áram alatt van, az óra érvényes és a Főprogram engedélyezett.
 
