@@ -1,6 +1,6 @@
 # MeteoRain 5 – intelligens öntözésvezérlő
 
-![ESP32](https://img.shields.io/badge/ESP32-3.3.7-blue) ![Zónák](https://img.shields.io/badge/Zónák-5-168b74) ![Licenc](https://img.shields.io/badge/Licenc-MIT-green)
+![Arduino ESP32 core](https://img.shields.io/badge/Arduino_ESP32_core-3.3.7-blue) ![Zónák](https://img.shields.io/badge/Zónák-5-168b74) ![Licenc](https://img.shields.io/badge/Licenc-MIT-green)
 
 **Saját fejlesztésű, ESP32 alapú, ötcsatornás öntözésvezérlő, automatikus időjárásfüggő öntözési idővel, helyi ütemezéssel és ESP RainMaker mobilalkalmazással.**
 
@@ -39,7 +39,7 @@ Az [ESP RainMaker](https://rainmaker.espressif.com/) az Espressif okosotthon-pla
 
 ## Hardver
 
-<!-- A képek a képcsomag feltöltése után jelennek meg. -->
+<!-- A fényképek és képernyőképek az images mappába kerülnek. -->
 <p align="center"><img src="images/01-vezerlo.webp" width="650" alt="MeteoRain 5 saját tervezésű öntözésvezérlő NYÁK"></p>
 
 A vezérlő saját NYÁK-ja ESP32 fejlesztőmodult, DS3231 RTC modult, öt relét, visszajelző LED-eket és tápellátást tartalmaz. A panelen 24 V bemenet jelölés látható; a belső táp névlegesen 5 V.
@@ -256,6 +256,8 @@ A **Shared with → Add Member** menüben add meg a meghívott fiókjának e-mai
 <p align="center"><img src="images/16-meghivo.webp" width="400" alt="Felhasználó meghívása"></p>
 
 A meghívott a Settings menüben fogadja el a meghívást. Ezután a megosztott eszköz vezérlése és beállításai hozzáférhetők számára. Csak megbízható felhasználókkal oszd meg a vezérlést.
+
+<p align="center"><img src="images/19-beallitasok.webp" width="320" alt="A RainMaker beállítások menüje"></p>
 
 Eltávolításhoz a Node Details oldalon válaszd a REMOVE opciót. Új fiókhoz történő párosítás előtt szükség esetén végezz factory resetet.
 
