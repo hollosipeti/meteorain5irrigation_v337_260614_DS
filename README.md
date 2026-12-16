@@ -35,6 +35,8 @@ Az [ESP RainMaker](https://rainmaker.espressif.com/) az Espressif okosotthon-pla
 <!-- A fényképek és képernyőképek az images mappába kerülnek. -->
 <p align="center"><img src="images/01-vezerlo.webp" width="650" alt="MeteoRain 5 saját tervezésű öntözésvezérlő NYÁK"></p>
 
+<p align="center"><img src="images/schematics.png" width="650" alt=kapcsrajz"></p>
+
 A NYÁK nem ehhez a projekthez készült.  A panel egy ESP32 fejlesztőmodult, DS3231 RTC modult, öt relét, visszajelző LED-eket és tápellátást tartalmaz. A panelen 24 V bemenet van (a szelepek trafója); a belső táp 5 V.
 
 ### GPIO-kiosztás
@@ -64,11 +66,9 @@ A NYÁK nem ehhez a projekthez készült.  A panel egy ESP32 fejlesztőmodult, D
 Szükséges könyvtárak: az Espressif Arduino-ESP32 csomag RainMaker, WiFi, WiFiProv, RMakerQR, Preferences, Wire és HTTPClient komponensei; továbbá **RTClib** (Adafruit) és **ArduinoJson 7** (a kódban használt JsonDocument API alapján). A külső könyvtárak pontos, kipróbált verziószámai még nincsenek rögzítve.
 
 1. Töltsd le a repót a GitHub **Code → Download ZIP** menüpontjával, vagy klónozd.
-2. A [firmware mappában](firmware/meteorain5irrigation_v337_260614_DS/) másold a `config.example.h` fájlt `config.h` néven.
-3. Add meg a saját egyedi PoP-kódodat és a kert szélességi/hosszúsági koordinátáját. A példában szereplő koordinátákat ne hagyd változatlanul, ha máshol használod.
-4. Nyisd meg a mappával azonos nevű Arduino `.ino` fájlt.
-5. Állítsd be a fenti board és partíciós opciókat, válaszd ki a megfelelő soros portot, fordítsd le és töltsd fel.
-6. Nyisd meg a soros monitort. Párosításkor a firmware kiírja a BLE QR-kódot.
+2. Nyisd meg a mappával azonos nevű Arduino `.ino` fájlt.
+3. Állítsd be a fenti board és partíciós opciókat, válaszd ki a megfelelő soros portot, fordítsd le és töltsd fel.
+4. Nyisd meg a soros monitort. Párosításkor a firmware kiírja a BLE QR-kódot.
 
 A megadott **NO OTA** partíciós séma miatt vezetékes feltöltéssel számolj; a mobilappban látható firmware-frissítési menüpont önmagában nem jelent OTA-támogatást.
 
