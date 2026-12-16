@@ -35,7 +35,7 @@ Az [ESP RainMaker](https://rainmaker.espressif.com/) az Espressif okosotthon-pla
 <!-- A fényképek és képernyőképek az images mappába kerülnek. -->
 <p align="center"><img src="images/01-vezerlo.webp" width="650" alt="MeteoRain 5 saját tervezésű öntözésvezérlő NYÁK"></p>
 
-<p align="center"><img src="images/schematics.png" width="650" alt=kapcsrajz"></p>
+![default](images/schematics.png)
 
 A NYÁK nem ehhez a projekthez készült.  A panel egy ESP32 fejlesztőmodult, DS3231 RTC modult, öt relét, visszajelző LED-eket és tápellátást tartalmaz. A panelen 24 V bemenet van (a szelepek trafója); a belső táp 5 V.
 
