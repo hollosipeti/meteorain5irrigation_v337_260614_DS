@@ -1,4 +1,4 @@
-# MeteoRain 5 – intelligens öntözésvezérlő
+# ESPrainmaker MeteoRain 5 – intelligens öntözésvezérlő
 
 ![Arduino ESP32 core](https://img.shields.io/badge/Arduino_ESP32_core-3.3.7-blue) ![Zónák](https://img.shields.io/badge/Zónák-5-168b74) ![Licenc](https://img.shields.io/badge/Licenc-MIT-green)
 
