@@ -6,12 +6,6 @@
 
 A rendszer a napi meteorológiai előrejelzés alapján igazítja az öntözés időtartamát. A beépített DS3231 valós idejű óra és a helyi Főprogram internetkimaradáskor is lehetővé teszi az automatikus öntözést, amennyiben a készülék áram alatt van, az óra érvényes és a Főprogram engedélyezett.
 
-A dokumentáció alapja az aktuálisan átadott Arduino-forrás: `meteorain5irrigation_v337_260614_DS`. Az alkalmazásban a kód szerint a készülék kezdeti neve **5CH ÖNTÖZÉSVEZÉRLŐ V4DS**.
-
-## Tartalom
-
-[Áttekintés](#főbb-funkciók) · [Hardver](#hardver) · [Telepítés](#firmware-telepítése) · [Párosítás](#üzembe-helyezés) · [Kezelés](#az-alkalmazás-használata) · [Főprogram](#főprogram) · [Időjárás](#időjárás-auto-scale) · [Ütemezés](#további-ütemezések) · [Megosztás](#megosztás-és-eltávolítás) · [Offline működés](#áramszünet-és-hálózatkimaradás) · [Hibakeresés](#hibakeresés)
-
 ## Főbb funkciók
 
 | Funkció | Jellemző |
@@ -27,7 +21,6 @@ A dokumentáció alapja az aktuálisan átadott Arduino-forrás: `meteorain5irri
 | Főprogram | 00:00–23:59, 1–14 napos gyakoriság |
 | További időzítések | ESP RainMaker Schedules |
 | Óra | DS3231 RTC + NTP, téli/nyári időszámítás |
-| Beállítások | Helyi Flash/NVS (Preferences) |
 | Diagnosztika | Óra, utolsó indítás, RSSI, belső tápfeszültség |
 | Kapcsolat | Wi-Fi, BLE párosítás, RainMaker felhő |
 
@@ -42,7 +35,7 @@ Az [ESP RainMaker](https://rainmaker.espressif.com/) az Espressif okosotthon-pla
 <!-- A fényképek és képernyőképek az images mappába kerülnek. -->
 <p align="center"><img src="images/01-vezerlo.webp" width="650" alt="MeteoRain 5 saját tervezésű öntözésvezérlő NYÁK"></p>
 
-A vezérlő saját NYÁK-ja ESP32 fejlesztőmodult, DS3231 RTC modult, öt relét, visszajelző LED-eket és tápellátást tartalmaz. A panelen 24 V bemenet jelölés látható; a belső táp névlegesen 5 V.
+A NYÁK nem ehhez a projekthez készült.  A panel egy ESP32 fejlesztőmodult, DS3231 RTC modult, öt relét, visszajelző LED-eket és tápellátást tartalmaz. A panelen 24 V bemenet van (a szelepek trafója); a belső táp 5 V.
 
 ### GPIO-kiosztás
 
@@ -53,12 +46,9 @@ A vezérlő saját NYÁK-ja ESP32 fejlesztőmodult, DS3231 RTC modult, öt relé
 | Zóna 3 | 25 | HIGH |
 | Zóna 4 | 26 | HIGH |
 | Zóna 5 | 16 | HIGH |
-| BOOT / Reset | 0 | LOW, belső felhúzás |
 | Wi-Fi LED | 2 | HIGH |
 | Tápfeszültség-mérés | 35 | ADC |
 | DS3231 | I²C | Wire.begin(), a board alapértelmezett lábai |
-
-**Fontos:** ez nem kapcsolási rajz. A 24 V bemenet AC/DC jellegét, a szelepek bekötését, a reléterhelhetőséget és a védelem kialakítását a saját hardver kapcsolási rajza alapján kell ellenőrizni. A szelepek csatlakoztatása előtt próbáld ki a reléket megfelelő tesztterheléssel. A három másodperces átfedés miatt a tápegységet és a hidraulikát két egyidejűleg aktív zónára is méretezni kell; kézi módban több zóna is bekapcsolható.
 
 ## Firmware telepítése
 
@@ -79,8 +69,6 @@ Szükséges könyvtárak: az Espressif Arduino-ESP32 csomag RainMaker, WiFi, WiF
 4. Nyisd meg a mappával azonos nevű Arduino `.ino` fájlt.
 5. Állítsd be a fenti board és partíciós opciókat, válaszd ki a megfelelő soros portot, fordítsd le és töltsd fel.
 6. Nyisd meg a soros monitort. Párosításkor a firmware kiírja a BLE QR-kódot.
-
-A helyi `config.h` nincs verziókövetésben. A nyilvános forrás az eredeti vezérlési logikát tartalmazza; kizárólag a telepítési hely és a PoP-kód került külön konfigurációba. A forráskód statikusan át lett nézve, de ebben a környezetben Arduino-fordítás és hardveres próba nem történt.
 
 A megadott **NO OTA** partíciós séma miatt vezetékes feltöltéssel számolj; a mobilappban látható firmware-frissítési menüpont önmagában nem jelent OTA-támogatást.
 
