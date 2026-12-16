@@ -74,12 +74,17 @@ A megadott **NO OTA** partíciós séma miatt vezetékes feltöltéssel számolj
 
 ## Üzembe helyezés
 
+Először a példakód 257 soránál meg kell adnunk a kertünk pontos koordinátáit!
+
+    HTTPClient http;
+    http.begin("http://api.open-meteo.com/v1/forecast?latitude=47.0000&longitude=19.0000&daily=temperature_2m_max,precipitation_sum,et0_fao_evapotranspiration&timezone=Europe/Budapest&forecast_days=1");
+    http.setTimeout(5000);
+
 1. Telepítsd az ESP RainMaker alkalmazást, hozz létre fiókot vagy jelentkezz be.
 2. Az első bekapcsoláskor vagy megfelelő reset után a vezérlő BLE párosítási üzemmódba lép.
 3. Az appban nyomd meg az **Add Device** gombot, majd olvasd be a soros monitoron megjelenő QR-kódot.
-4. Ha szükséges, add meg a `config.h`-ban beállított PoP-kódot.
-5. Válaszd ki a Wi-Fi hálózatot és add meg a jelszót.
-6. A Wi-Fi LED folyamatos világítása a Wi-Fi csatlakozást jelzi, nem önmagában a felhőkapcsolatot.
+4. Válaszd ki a Wi-Fi hálózatot és add meg a jelszót.
+5. A Wi-Fi LED folyamatos világítása a Wi-Fi csatlakozást jelzi, nem önmagában a felhőkapcsolatot.
 
 ### Reset és újraindítás
 
