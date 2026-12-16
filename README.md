@@ -63,22 +63,22 @@ A NYÁK nem ehhez a projekthez készült.  A panel egy ESP32 fejlesztőmodult, D
 | Partition Scheme | RainMaker 4MB NO OTA |
 | Soros monitor | 115200 baud |
 
-Szükséges könyvtárak: az Espressif Arduino-ESP32 csomag RainMaker, WiFi, WiFiProv, RMakerQR, Preferences, Wire és HTTPClient komponensei; továbbá **RTClib** (Adafruit) és **ArduinoJson 7** (a kódban használt JsonDocument API alapján). A külső könyvtárak pontos, kipróbált verziószámai még nincsenek rögzítve.
+Szükséges könyvtárak: az Espressif Arduino-ESP32 csomag RainMaker, WiFi, WiFiProv, RMakerQR, Preferences, Wire és HTTPClient komponensei; továbbá **RTClib** (Adafruit) és **ArduinoJson 7** (a kódban használt JsonDocument API alapján).
 
 1. Töltsd le a repót a GitHub **Code → Download ZIP** menüpontjával, vagy klónozd.
 2. Nyisd meg a mappával azonos nevű Arduino `.ino` fájlt.
-3. Állítsd be a fenti board és partíciós opciókat, válaszd ki a megfelelő soros portot, fordítsd le és töltsd fel.
-4. Nyisd meg a soros monitort. Párosításkor a firmware kiírja a BLE QR-kódot.
+3. Először a példakód 257 soránál meg kell adnunk a kertünk pontos koordinátáit!
+```yaml
+    HTTPClient http;
+    http.begin("http://api.open-meteo.com/v1/forecast?latitude=47.0000&longitude=19.0000&daily=temperature_2m_max,precipitation_sum,et0_fao_evapotranspiration&timezone=Europe/Budapest&forecast_days=1");
+    http.setTimeout(5000);
+```
+4. Állítsd be a fenti board és partíciós opciókat, válaszd ki a megfelelő soros portot, fordítsd le és töltsd fel.
+5. Nyisd meg a soros monitort. Párosításkor a firmware kiírja a BLE QR-kódot.
 
 A megadott **NO OTA** partíciós séma miatt vezetékes feltöltéssel számolj; a mobilappban látható firmware-frissítési menüpont önmagában nem jelent OTA-támogatást.
 
 ## Üzembe helyezés
-
-Először a példakód 257 soránál meg kell adnunk a kertünk pontos koordinátáit!
-
-    HTTPClient http;
-    http.begin("http://api.open-meteo.com/v1/forecast?latitude=47.0000&longitude=19.0000&daily=temperature_2m_max,precipitation_sum,et0_fao_evapotranspiration&timezone=Europe/Budapest&forecast_days=1");
-    http.setTimeout(5000);
 
 1. Telepítsd az ESP RainMaker alkalmazást, hozz létre fiókot vagy jelentkezz be.
 2. Az első bekapcsoláskor vagy megfelelő reset után a vezérlő BLE párosítási üzemmódba lép.
